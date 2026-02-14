@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 200px;
+    }
+
+    button {
+      position: absolute;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s, top 0.5s, left 0.5s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.5em;
+      color: yellow;
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Ajout du texte en haut à droite */
+    #signature {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: white;
+      pointer-events: none; /* empêche tout clic */
+    }
+  </style>
+</head>
+<body>
+  <!-- Signature en haut à droite -->
+  <div id="signature">H Florentin</div>
+
+  <h1>Veux-tu être ma Valentine&nbsp;?</h1>
+
+  <div class="buttons">
+    <button id="oui" aria-label="Accepter">OUI</button>
+    <button id="non" aria-label="Refuser">NON</button>
+  </div>
+
+  <div id="message">Cliquez sur Oui 💖</div>
+
+  <script>
+    const ouiBtn = document.getElementById("oui");
+    const nonBtn = document.getElementById("non");
+    const message = document.getElementById("message");
+
+    // Position initiale
+    ouiBtn.style.top = "50px";
+    ouiBtn.style.left = "40%";
+    nonBtn.style.top = "50px";
+    nonBtn.style.left = "55%";
+
+    // Quand on clique sur "Non"
+    nonBtn.addEventListener("click", () => {
+      const randTopOui = Math.floor(Math.random() * 150) + "px";
+      const randLeftOui = Math.floor(Math.random() * 80) + "%";
+      const randTopNon = Math.floor(Math.random() * 150) + "px";
+      const randLeftNon = Math.floor(Math.random() * 80) + "%";
+
+      ouiBtn.style.top = randTopOui;
+      ouiBtn.style.left = randLeftOui;
+      nonBtn.style.top = randTopNon;
+      nonBtn.style.left = randLeftNon;
+
+      message.style.display = "block";
+    });
+
+    // Quand on clique sur "Oui"
+    ouiBtn.addEventListener("click", () => {
+      // Redirection vers la page secondaire
+      window.location.href = "sv1/index.html";
+    });
+  </script>
+</body>
+</html>

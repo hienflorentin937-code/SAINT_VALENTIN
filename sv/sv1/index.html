@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Acceptée</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #43cea2, #185a9d);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    /* Signature en haut à droite */
+    #signature {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: white;
+      pointer-events: none; /* empêche tout clic */
+    }
+
+    .card {
+      background: white;
+      color: #333;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      font-size: 2em;
+      transform: rotateY(20deg) rotateX(10deg);
+      transition: transform 0.6s;
+    }
+
+    .card:hover {
+      transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- Signature en haut à droite -->
+  <div id="signature">H Florentin</div>
+
+  <div class="card">
+    Votre candidature a été acceptée 💖
+  </div>
+</body>
+</html>
